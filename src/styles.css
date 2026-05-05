@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Página ── */
+.page {
+  font-family: 'Outfit', sans-serif;
+  background: #F5F0E8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px 64px;
+}
+
+.outer {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ── Tarjeta ── */
+.card {
+  background: #FFFCF8;
+  border-radius: 20px;
+  border: 1px solid #E8E0D0;
+  padding: 44px 40px 36px;
+  box-shadow:
+    0 2px 0 #E8E0D0,
+    0 16px 48px rgba(60, 35, 10, 0.09);
+}
+
+/* Línea superior de acento */
+.top-accent {
+  width: 40px;
+  height: 3px;
+  background: #C4622D;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+
+/* ── Encabezado ── */
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1C1410;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #9A8E80;
+  font-weight: 300;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+/* ── Campo ── */
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9A8E80;
+  margin-bottom: 8px;
+}
+
+/* ── Input wrapper e ícono ── */
+.in-wrap {
+  position: relative;
+}
+
+.ico {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #C8BFB0;
+  pointer-events: none;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.in-wrap:focus-within .ico {
+  color: #C4622D;
+}
+
+/* ── Input base ── */
+.input-field {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  background: #FFFCF8;
+  border: 1.5px solid #E8E0D0;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1C1410;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -moz-appearance: textfield;
+  -webkit-appearance: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.input-field::placeholder {
+  color: #C8BFB0;
+  font-weight: 300;
+}
+
+.input-field:focus {
+  border-color: #C4622D;
+  box-shadow: 0 0 0 3px rgba(196, 98, 45, 0.1);
+}
+
+/* Estado error */
+.input-field.error {
+  border-color: #E07050;
+  box-shadow: 0 0 0 3px rgba(224, 112, 80, 0.1);
+}
+
+/* Estado válido */
+.input-field.valid {
+  border-color: #8AB068;
+  box-shadow: 0 0 0 3px rgba(138, 176, 104, 0.08);
+}
+
+/* ── Mensaje de error ── */
+.err-msg {
+  display: block;
+  font-size: 11.5px;
+  color: #C4622D;
+  font-weight: 400;
+  min-height: 18px;
+  margin-top: 5px;
+  padding-left: 2px;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.err-msg.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Fila contraseña + contador ── */
+.pass-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pass-top label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9A8E80;
+  margin-bottom: 0;
+}
+
+.char-counter {
+  font-size: 11px;
+  font-weight: 500;
+  color: #C8BFB0;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+.char-counter.ok  { color: #5A8A5E; }
+.char-counter.mid { color: #C4622D; }
+
+/* ── Barra de fortaleza ── */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.strength-bar span {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #E8E0D0;
+  transition: background 0.3s;
+}
+
+.strength-bar span.l1 { background: #E07050; }
+.strength-bar span.l2 { background: #D4924A; }
+.strength-bar span.l3 { background: #8AB068; }
+.strength-bar span.l4 { background: #5A8A5E; }
+
+/* ── Divisor ── */
+.divider {
+  border: none;
+  border-top: 1px solid #EDE8DF;
+  margin: 8px 0 20px;
+}
+
+/* ── Checkbox personalizado ── */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #F5F0E8;
+  border: 1.5px solid #E8E0D0;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 4px;
+}
+
+.check-row:hover {
+  border-color: #C4622D;
+  background: #F9F5EF;
+}
+
+.check-row input[type="checkbox"] {
+  display: none;
+}
+
+.cb-box {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #C8BFB0;
+  background: #FFFCF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.cb-box.on {
+  background: #C4622D;
+  border-color: #C4622D;
+  color: white;
+}
+
+.cb-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B5F52;
+  line-height: 1.4;
+}
+
+.cb-text a {
+  color: #C4622D;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cb-text a:hover {
+  text-decoration: underline;
+}
+
+/* ── Botón de envío ── */
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  background: #1C1410;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F5F0E8;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.submit-btn:hover {
+  background: #C4622D;
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Resumen post-envío ── */
+.summary {
+  margin-top: 20px;
+  background: #FFFCF8;
+  border: 1px solid #E8E0D0;
+  border-top: 3px solid #C4622D;
+  border-radius: 12px;
+  padding: 22px 28px;
+  animation: slideIn 0.35s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1C1410;
+  margin-bottom: 16px;
+}
+
+.summary-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #EDE8DF;
+}
+
+.s-row:last-child {
+  border-bottom: none;
+}
+
+.s-key {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9A8E80;
+}
+
+.s-val {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1C1410;
+}
